@@ -7,67 +7,85 @@ import Typography from "@mui/material/Typography";
 import Menu from "@mui/material/Menu";
 import MenuIcon from "@mui/icons-material/Menu";
 import Container from "@mui/material/Container";
-import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
-import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
-import AdbIcon from "@mui/icons-material/Adb";
-import { Link } from "react-router-dom";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { Badge, useTheme } from "@mui/material";
+import { Link, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {logout} from '../../Store/Slices/AuthSlice' ;
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import { Badge } from "@mui/material";
+import { logout } from "../../Store/Slices/AuthSlice";
+
 export default function Navbar() {
-  const {token}=useSelector(state=>state.auth)
-  const cartQuantity=useSelector(state=>state.cart.items).length
-  const dispatch=useDispatch()
+  const { token } = useSelector((state) => state.auth);
+  const cartQuantity = useSelector((state) => state.cart.items).length;
+  const dispatch = useDispatch();
+  const location = useLocation();
+  const theme = useTheme();
+
   const [anchorElNav, setAnchorElNav] = useState(null);
-  const [anchorElUser, setAnchorElUser] = useState(null);
 
   const handleOpenNavMenu = (event) => {
     setAnchorElNav(event.currentTarget);
-  };
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
   };
 
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
 
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
+  const navLinks = [
+    { title: "Home", path: "/" },
+    { title: "Products", path: "/products/all/all-category" },
+    { title: "Categories", path: "/category" },
+    { title: "About", path: "/about" },
+  ];
 
   return (
-    <AppBar position="static">
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        backgroundColor: "rgba(255, 255, 255, 0.9)",
+        backdropFilter: "blur(10px)",
+        borderBottom: "1px solid",
+        borderColor: "divider",
+        color: "text.primary",
+      }}
+    >
       <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
-          <Typography
-            variant="h6"
-            noWrap
-            component="a"
-            href="#app-bar-with-responsive-menu"
+        <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
+          {/* Logo - Desktop */}
+          <Box
+            component={Link}
+            to="/"
             sx={{
-              mr: 2,
               display: { xs: "none", md: "flex" },
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              color: "inherit",
+              alignItems: "center",
+              gap: 1,
               textDecoration: "none",
+              color: "inherit",
             }}
           >
-            E-Commerce
-          </Typography>
+            <ShoppingBagOutlinedIcon sx={{ color: "primary.main", fontSize: 28 }} />
+            <Typography
+              variant="h6"
+              noWrap
+              sx={{
+                fontWeight: 800,
+                letterSpacing: ".1rem",
+                color: "text.primary",
+                fontFamily: "inherit",
+              }}
+            >
+              FASHION STORE
+            </Typography>
+          </Box>
 
-          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+          {/* Mobile Menu Icon */}
+          <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <IconButton
               size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
+              aria-label="navigation menu"
               onClick={handleOpenNavMenu}
               color="inherit"
             >
@@ -76,88 +94,166 @@ export default function Navbar() {
             <Menu
               id="menu-appbar"
               anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
+              anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
               keepMounted
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "left",
-              }}
+              transformOrigin={{ vertical: "top", horizontal: "left" }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
               sx={{ display: { xs: "block", md: "none" } }}
+              PaperProps={{
+                sx: { borderRadius: 2, minWidth: 180, mt: 1 },
+              }}
             >
-              {/* {pages.map((page) => (
-                <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography sx={{ textAlign: "center" }}>{page}</Typography>
+              {navLinks.map((link) => (
+                <MenuItem
+                  key={link.title}
+                  component={Link}
+                  to={link.path}
+                  onClick={handleCloseNavMenu}
+                  selected={location.pathname === link.path}
+                >
+                  <Typography sx={{ textAlign: "center", fontWeight: 500 }}>
+                    {link.title}
+                  </Typography>
                 </MenuItem>
-              ))} */}
+              ))}
+              {!token ? (
+                <MenuItem
+                  component={Link}
+                  to="/auth"
+                  onClick={handleCloseNavMenu}
+                >
+                  <Typography sx={{ fontWeight: 600, color: "primary.main" }}>
+                    Login / Register
+                  </Typography>
+                </MenuItem>
+              ) : (
+                <MenuItem
+                  onClick={() => {
+                    handleCloseNavMenu();
+                    dispatch(logout());
+                  }}
+                >
+                  <Typography sx={{ fontWeight: 600, color: "error.main" }}>
+                    Logout
+                  </Typography>
+                </MenuItem>
+              )}
             </Menu>
           </Box>
-          <AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href="#app-bar-with-responsive-menu"
+
+          {/* Logo - Mobile */}
+          <Box
+            component={Link}
+            to="/"
             sx={{
-              mr: 2,
               display: { xs: "flex", md: "none" },
-              flexGrow: 1,
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              color: "inherit",
+              alignItems: "center",
+              gap: 1,
               textDecoration: "none",
+              color: "inherit",
             }}
           >
-            E-Commerce
-          </Typography>
-          <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
-            <Button
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, color: "white", display: "block" }}
+            <ShoppingBagOutlinedIcon sx={{ color: "primary.main", fontSize: 24 }} />
+            <Typography
+              variant="h6"
+              noWrap
+              sx={{
+                fontWeight: 800,
+                letterSpacing: ".1rem",
+                color: "text.primary",
+                fontSize: "1.1rem",
+              }}
             >
-              <Link to={"/"} style={{color:'white'}}>Home</Link>
-            </Button>
-            <Button
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, color: "white", display: "block" }}
-            >
-              <Link to={"/products/all/all-category"} style={{color:'white'}}>Products</Link>
-            </Button>
-            <Button
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, color: "white", display: "block" }}
-            >
-              <Link to={"/category"} style={{color:'white'}}>Categories</Link>
-            </Button>
-            <Button
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, color: "white", display: "block" }}
-            >
-              <Link to={"/about"} style={{color:'white'}}>About</Link>
-            </Button>
-            {!token?<Button
-              onClick={handleCloseNavMenu}
-              sx={{ my: 2, color: "white", display: "block" }}
-            >
-              <Link to={"/auth"} style={{color:'white'}}>Login/Register</Link>
-            </Button>:<Button
-              onClick={()=>dispatch(logout())}
-              sx={{ my: 2, color: "white", display: "block" }}
-            >
-              <Typography component={'a'} style={{color:'white'}}>Logout</Typography>
-            </Button>}
+              FASHION STORE
+            </Typography>
           </Box>
-          <Box>
-            <Link to={'/cart'} >
-              <Badge color="secondary" badgeContent={cartQuantity}>
-                <ShoppingCartIcon sx={{color:'white !important' }}/>
+
+          {/* Desktop Navigation Links */}
+          <Box
+            sx={{
+              display: { xs: "none", md: "flex" },
+              alignItems: "center",
+              gap: 1,
+            }}
+          >
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Button
+                  key={link.title}
+                  component={Link}
+                  to={link.path}
+                  sx={{
+                    my: 2,
+                    color: isActive ? "primary.main" : "text.secondary",
+                    fontWeight: isActive ? 700 : 500,
+                    textTransform: "none",
+                    fontSize: "0.95rem",
+                    transition: "all 0.2s ease",
+                    "&:hover": {
+                      color: "primary.main",
+                      backgroundColor: "transparent",
+                    },
+                  }}
+                >
+                  {link.title}
+                </Button>
+              );
+            })}
+
+            {!token ? (
+              <Button
+                component={Link}
+                to="/auth"
+                variant="contained"
+                disableElevation
+                sx={{
+                  ml: 1,
+                  borderRadius: "8px",
+                  textTransform: "none",
+                  fontWeight: 600,
+                  px: 2.5,
+                }}
+              >
+                Login / Register
+              </Button>
+            ) : (
+              <Button
+                onClick={() => dispatch(logout())}
+                variant="outlined"
+                color="error"
+                sx={{
+                  ml: 1,
+                  borderRadius: "8px",
+                  textTransform: "none",
+                  fontWeight: 600,
+                  px: 2.5,
+                }}
+              >
+                Logout
+              </Button>
+            )}
+          </Box>
+
+          {/* Cart Icon */}
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <IconButton
+              component={Link}
+              to="/cart"
+              sx={{
+                color: "text.primary",
+                transition: "transform 0.2s ease",
+                "&:hover": {
+                  transform: "scale(1.08)",
+                  backgroundColor: "rgba(0,0,0,0.04)",
+                },
+              }}
+            >
+              <Badge badgeContent={cartQuantity} color="primary">
+                <ShoppingCartIcon />
               </Badge>
-              </Link>
+            </IconButton>
           </Box>
         </Toolbar>
       </Container>
