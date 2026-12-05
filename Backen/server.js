@@ -8,12 +8,12 @@ dotenv.config();
 const PORT = process.env.PORT || 5001;
 
 mongoose
-  .connect(process.env.DATA_BASE_URI)
+  .connect(process.env.DATA_BASE_URL)
   .then(() => {
-    console.log("DataBase Connected");
+    console.log("MongoDB connected");
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
   })
-  .catch((err) => console.log(err));
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+  .catch((err) => {
+    console.error("MongoDB connection error:", err.message);
+    process.exit(1);
+  });
