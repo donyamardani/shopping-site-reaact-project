@@ -1,5 +1,5 @@
 import catchAsync from "../Utils/catchAsync.js";
-import HandleError from "../utils/handleError.js";
+import HandleError from "../Utils/handleError.js";
 import fs from "fs";
 import { __dirname } from "../app.js";
 
