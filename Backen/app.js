@@ -2,7 +2,7 @@ import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import path from "path";
-import handleError from "./Utils/handleError.js";
+import HandleError from "./Utils/handleError.js";
 import catchError from "./Utils/catchError.js";
 import userRouter from "./routes/user.route.js"
 import authRouter from "./routes/auth.route.js"
@@ -32,7 +32,7 @@ app.use("/api/upload", uploadRouter)
 
 // Error Handling
 app.use("*", (req, res, next) => {
-  return next(new handleError("Route not found", 404));
+  return next(new HandleError("Route not found", 404));
 });
 
 app.use(catchError);
