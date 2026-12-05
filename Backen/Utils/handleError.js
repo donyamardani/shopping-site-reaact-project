@@ -1,4 +1,5 @@
-class HandleError extends Error {
+
+class handleError extends Error {
   constructor(message, statusCode) {
     super(message);
     this.statusCode = statusCode;
@@ -8,4 +9,4 @@ class HandleError extends Error {
   }
 }
 
-export default HandleError;
+export default handleError;
