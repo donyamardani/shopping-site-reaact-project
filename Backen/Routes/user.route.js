@@ -1,6 +1,6 @@
 import express from "express";
 import isAdmin from "../MiddleWares/isAdmin.js";
-import isLogin from "../Middlewares/isLogin.js";
+import isLogin from "../MiddleWares/isLogin.js";
 import {
   getAllUser,
   getUser,

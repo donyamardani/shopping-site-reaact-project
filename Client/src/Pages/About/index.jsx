@@ -48,7 +48,7 @@ export default function About() {
       <Box
         sx={{
           background:
-            "linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.25)), url('/images/about.jpg')",
+            `linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.25)),  url('${import.meta.env.BASE_URL}images/about.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           minHeight: {
@@ -146,7 +146,7 @@ export default function About() {
             },
           }}
         >
-          <Grid item xs={12} md={6}>
+         <Grid size={{ xs: 12, md: 6 }}>
             <Box
               sx={{
                 position: "relative",
@@ -161,7 +161,7 @@ export default function About() {
             >
               <Box
                 component="img"
-                src="/images/about-story.png"
+                src={`${import.meta.env.BASE_URL}images/about-story.png`}
                 alt="Our fashion store"
                 sx={{
                   width: "100%",
@@ -172,7 +172,7 @@ export default function About() {
             </Box>
           </Grid>
 
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography
               variant="overline"
               sx={{
@@ -291,13 +291,7 @@ export default function About() {
 
           <Grid container spacing={3}>
             {categories.map((category) => (
-              <Grid
-                item
-                xs={12}
-                sm={6}
-                md={4}
-                key={category._id}
-              >
+             <Grid size={{ xs: 12, sm: 6, md: 4 }} key={category._id}>
                 <Card
                   sx={{
                     height: "100%",
@@ -418,13 +412,7 @@ export default function About() {
                 text: "Our support team is here to help you throughout your shopping experience.",
               },
             ].map((item) => (
-              <Grid
-                item
-                xs={12}
-                sm={6}
-                md={3}
-                key={item.title}
-              >
+             <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.title}>
                 <Box
                   sx={{
                     height: "100%",

@@ -105,7 +105,7 @@ export default function Footer() {
       <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 } }}>
         <Grid container spacing={{ xs: 4, md: 4 }}>
           {/* Brand Info */}
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Stack direction="row" alignItems="center" gap={1} mb={2}>
               <ShoppingBagOutlinedIcon sx={{ color: "primary.main", fontSize: 26 }} />
               <Typography variant="h6" sx={{ fontWeight: 800, letterSpacing: "1px" }}>
@@ -146,7 +146,7 @@ export default function Footer() {
           </Grid>
 
           {/* Quick Links */}
-          <Grid item xs={6} sm={3} md={2}>
+          <Grid size={{ xs: 6, sm: 3, md: 2 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 2.5, textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Quick Links
             </Typography>
@@ -160,7 +160,7 @@ export default function Footer() {
           </Grid>
 
           {/* Categories */}
-          <Grid item xs={6} sm={3} md={2}>
+          <Grid size={{ xs: 6, sm: 3, md: 2 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 2.5, textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Categories
             </Typography>
@@ -174,7 +174,7 @@ export default function Footer() {
           </Grid>
 
           {/* Contact Details */}
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 2.5, textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Contact Us
             </Typography>

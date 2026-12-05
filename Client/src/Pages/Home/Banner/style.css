@@ -8,10 +8,6 @@
     height: 100%;
   }
   
-  .banner.swiper  .swiper-slide img {
-    width: 100%;
-    height: 100%;
-  }
   
   .banner.swiper {
     margin-left: auto;
@@ -19,3 +15,10 @@
   }
   
 
+.banner { width: 100%; height: 100%; }
+.banner .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}

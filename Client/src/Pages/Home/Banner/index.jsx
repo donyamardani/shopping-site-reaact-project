@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import notify from "../../../Utils/notify";
+import notify from "../../../Utils/Notify";
 
 
 import "swiper/css/pagination";
@@ -8,6 +8,7 @@ import "swiper/css/navigation";
 import "./style.css";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { Box } from "@mui/material";
+import { imgUrl } from "../../../Utils/imgUrl";
 
 
 // Import Swiper React components
@@ -31,24 +32,25 @@ export default function Banner() {
   }, []);
   const items = sliders?.map((e, index) => (
     <SwiperSlide key={index}>
-      <img src={import.meta.env.VITE_BASE_URL + e.image} alt={e.title} />
+      <img src={imgUrl(e.image)} alt={e.title} />  
     </SwiperSlide>
   ));
   return (
-    <Box sx={{ width: "100%", height: "80vh" }}>
-      <Swiper
-        slidesPerView={1}
-        spaceBetween={30}
-        loop={true}
-        pagination={{
-          clickable: true,
-        }}
-        navigation={true}
-        modules={[Pagination, Navigation,Autoplay ]}
-        className="banner"
-      >
-        {items}
-      </Swiper>
+    <Box sx={{ width: "100%", height: "80vh" }}>{sliders?.length > 0 && (
+  <Swiper
+    key={sliders.length}
+    slidesPerView={1}
+    spaceBetween={30}
+    loop={sliders.length > 1}
+    pagination={{ clickable: true }}
+    navigation={true}
+    autoplay={{ delay: 3500, disableOnInteraction: false }}
+    modules={[Pagination, Navigation, Autoplay]}
+    className="banner"
+  >
+    {items}
+  </Swiper>
+)}
     </Box>
   );
 }

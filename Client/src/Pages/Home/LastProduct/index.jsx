@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import notify from "../../../Utils/notify";
+import notify from "../../../Utils/Notify";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import { imgUrl } from "../../../Utils/imgUrl";
 
 import "./style.css";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
@@ -14,11 +15,14 @@ import { Link } from "react-router-dom";
 export default function LastProduct() {
   const [slider, setSlider] = useState();
 
+  const slidesPerView = 3;
+  const canLoop = (slider?.length || 0) > slidesPerView * 2;
+
   useEffect(() => {
     (async () => {
       try {
         const res = await fetch(
-          import.meta.env.VITE_BASE_API + "product?sort=-createAt&limit=7"
+          import.meta.env.VITE_BASE_API + "product?sort=-createdAt&limit=7"
         );
 
         const data = await res.json();
@@ -68,8 +72,7 @@ export default function LastProduct() {
           }}
         >
           <img
-            src={import.meta.env.VITE_BASE_URL + e.images[0]}
-            alt={e.name}
+            src={imgUrl(e.images)} alt={e.name} 
             style={{
               width: "100%",
               height: "100%",
@@ -199,24 +202,21 @@ export default function LastProduct() {
           boxSizing: "border-box",
         }}
       >
-        <Swiper
-          slidesPerView={3}
-          spaceBetween={30}
-          loop={true}
-          pagination={{
-            clickable: true,
-          }}
-          autoplay={true}
-          modules={[Pagination, Navigation, Autoplay]}
-          className="lastProduct"
-          style={{
-            width: "100%",
-            height: "100%",
-            paddingBottom: "35px",
-          }}
-        >
-          {item}
-        </Swiper>
+      {slider?.length > 0 && (
+  <Swiper
+    key={slider.length}
+    slidesPerView={slidesPerView}
+    spaceBetween={30}
+    loop={canLoop}
+    pagination={{ clickable: true }}
+    autoplay={{ delay: 3000, disableOnInteraction: false }}
+    modules={[Pagination, Navigation, Autoplay]}
+    className="lastProduct"
+    style={{ width: "100%", height: "100%", paddingBottom: "35px" }}
+  >
+    {item}
+  </Swiper>
+)}
       </Box>
     </Box>
   );
