@@ -81,7 +81,9 @@ export default function Cart() {
           </Button>
         </Box>
       ) : (
-        <Typography variant="h2">No Items In Cart</Typography>
+        <Typography variant="h2" m={"50px"} align="center">
+          No Items In Cart
+        </Typography>
       )}
     </>
   );
