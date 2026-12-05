@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { imgUrl } from "../../../Utils/imgUrl";
 
 export default function Card({image,title,id}) {
 
@@ -37,7 +38,7 @@ export default function Card({image,title,id}) {
             visibility:'visible'
         }
     }}>
-      <img src={import.meta.env.VITE_BASE_URL+image[0]} alt="" />
+      <img src={imgUrl(image[0])} alt={title} />
       <Link to={`/products/${id}/${title.replaceAll(' ','-')}`}>{title}</Link>
     </Box>
   )

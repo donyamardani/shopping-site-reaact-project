@@ -9,6 +9,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import {add,remove,clear} from './../../Store/Slices/CartSlice';
+import { imgUrl } from "../../../Utils/imgUrl";
 export default function Cart() {
   const { items, totalPrice } = useSelector((state) => state.cart);
   const dispatch=useDispatch()
@@ -21,8 +22,8 @@ export default function Cart() {
   
           <img
             style={{ width: "80px", height: "80px" }}
-            src={import.meta.env.VITE_BASE_URL + e.images[0]}
-            alt=""
+            src={imgUrl(e.images[0])}
+            alt={e.name}
           />
         </TableCell>
         <TableCell align="center">${e.price}</TableCell>

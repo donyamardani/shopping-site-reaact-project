@@ -16,6 +16,7 @@ import {
 } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import notify from "../../Utils/Notify";
+import { imgUrl } from "../../../Utils/imgUrl";
 
 export default function About() {
   const [categories, setCategories] = useState([]);
@@ -161,7 +162,7 @@ export default function About() {
             >
               <Box
                 component="img"
-                src={`${import.meta.env.BASE_URL}images/about-story.png`}
+                src={imgUrl("images/about-story.png")}
                 alt="Our fashion store"
                 sx={{
                   width: "100%",

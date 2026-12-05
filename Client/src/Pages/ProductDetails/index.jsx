@@ -4,6 +4,7 @@ import { useSelector,useDispatch } from 'react-redux'
 import {add,remove} from './../../Store/Slices/CartSlice'
 import notify from './../../Utils/Notify';
 import { Box, Stack, Typography,Skeleton,Button } from '@mui/material';
+import { imgUrl } from "../../../Utils/imgUrl";
 
 export default function ProductDetails() {
   const [product,setProduct]=useState()
@@ -44,8 +45,8 @@ export default function ProductDetails() {
           <Box sx={{ width: {xs:'100%',md:'40%'},height:{xs:'40%',md:'100%'} }}>
             <img
             style={{width:'100%',height:'100%'}}
-              src={import.meta.env.VITE_BASE_URL + product.images[0]}
-              alt=""
+              src={imgUrl(product.images[0])}
+              alt={product.name}
             />
           </Box>
        <Stack alignContent={'center'} p={'10px'} justifyContent={'space-between'} gap={'10px'} sx={{ width: {xs:'100%',md:'55%'},height:{xs:'59%',md:'100%'} }}>
