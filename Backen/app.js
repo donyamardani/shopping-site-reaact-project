@@ -2,7 +2,7 @@ import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import path from "path";
-import handleError from "./utils/handleError.js";
+import handleError from "./Utils/handleError.js";
 import catchError from "./Utils/catchError.js";
 import userRouter from "./routes/user.route.js"
 import authRouter from "./routes/auth.route.js"
