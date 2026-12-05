@@ -32,7 +32,7 @@ app.use("/api/upload", uploadRouter)
 
 // Error Handling
 app.use("*", (req, res, next) => {
-  return next(new HandleError("Route not found", 404));
+  return next(new handleError("Route not found", 404));
 });
 
 app.use(catchError);
