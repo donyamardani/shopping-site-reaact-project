@@ -1,5 +1,5 @@
 import express from "express";
-import upload from "../utils/UploadFile.js";
+import upload from "../Utils/uploadFile.js";
 import { deleteFile, uploadCn } from "../controllers/upload.controller.js";
 import isAdmin from "../MiddleWares/isAdmin.js"
 
